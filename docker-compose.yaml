@@ -1,0 +1,32 @@
+services:
+  nginx:
+    container_name: nginx3
+    image: nginx:latest
+    ports:
+      - "8080:80"
+      - "443:443"
+    expose:
+      - 443
+    volumes:
+      - ./logs:/var/log/nginx
+      - ./data:/usr/share/nginx/html
+      - vol1:/app1
+    environment:
+      NYNAME: Hossein
+    networks:
+      - network10
+  ubuntu:
+    container_name: ubuntu
+    image: ubuntu:latest
+    command: tail -f /var/log/syslog
+    networks:
+      - network10
+volumes:
+  vol1:
+networks:
+  network10:
+    driver: bridge
+    name: network10
+
+
+
