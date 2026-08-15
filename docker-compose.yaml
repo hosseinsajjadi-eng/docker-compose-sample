@@ -1,7 +1,9 @@
 services:
   nginx:
     container_name: nginx3
-    image: nginx:latest
+    build: .
+   # image: nginx:latest
+    restart: always
     ports:
       - "8080:80"
       - "443:443"
